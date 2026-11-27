@@ -16,7 +16,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 /**
  * Unit tests for domain entity validation rules: CustomerOrder
  * Layer: Domain (Core)
- * <p>
+ *
  * ARCHITECTURAL NOTE:
  * Uses pure Jakarta Validation (JSR-380) without Spring context loading
  * to ensure ultra-fast domain testing (< 20ms).
@@ -44,23 +44,24 @@ class CustomerOrderValidationTest {
     }
 
 
+
     @Test
     @DisplayName("should fail validation when customerId is null")
     void shouldFailValidation_whenCustomerIdIsMissing() {
         CustomerOrder entity = new CustomerOrder(
-            100,
-            null,
-            "valid",
-            java.math.BigDecimal.TEN,
-            "valid",
-            java.time.LocalDateTime.now()
+                100, 
+                null, 
+                "valid", 
+                java.math.BigDecimal.TEN, 
+                "valid", 
+                java.time.LocalDateTime.now()
         );
 
         Set<ConstraintViolation<CustomerOrder>> violations = validator.validate(entity);
 
         assertThat(violations).isNotEmpty();
         assertThat(violations)
-            .anyMatch(v -> v.getPropertyPath().toString().equals("customerId"));
+                .anyMatch(v -> v.getPropertyPath().toString().equals("customerId"));
     }
 
 
@@ -68,57 +69,57 @@ class CustomerOrderValidationTest {
     @DisplayName("should fail validation when orderCode is blank")
     void shouldFailValidation_whenOrderCodeIsMissing() {
         CustomerOrder entity = new CustomerOrder(
-            100,
-            100,
-            "",
-            java.math.BigDecimal.TEN,
-            "valid",
-            java.time.LocalDateTime.now()
+                100, 
+                100, 
+                "", 
+                java.math.BigDecimal.TEN, 
+                "valid", 
+                java.time.LocalDateTime.now()
         );
 
         Set<ConstraintViolation<CustomerOrder>> violations = validator.validate(entity);
 
         assertThat(violations).isNotEmpty();
         assertThat(violations)
-            .anyMatch(v -> v.getPropertyPath().toString().equals("orderCode"));
+                .anyMatch(v -> v.getPropertyPath().toString().equals("orderCode"));
     }
 
     @Test
     @DisplayName("should fail validation when orderCode exceeds 40 characters")
     void shouldFailValidation_whenOrderCodeExceedsMaxLength() {
         CustomerOrder entity = new CustomerOrder(
-            100,
-            100,
-            "X".repeat(40 + 1),
-            java.math.BigDecimal.TEN,
-            "valid",
-            java.time.LocalDateTime.now()
+                100, 
+                100, 
+                "X".repeat(40 + 1), 
+                java.math.BigDecimal.TEN, 
+                "valid", 
+                java.time.LocalDateTime.now()
         );
 
         Set<ConstraintViolation<CustomerOrder>> violations = validator.validate(entity);
 
         assertThat(violations).isNotEmpty();
         assertThat(violations)
-            .anyMatch(v -> v.getPropertyPath().toString().equals("orderCode"));
+                .anyMatch(v -> v.getPropertyPath().toString().equals("orderCode"));
     }
 
     @Test
     @DisplayName("should fail validation when totalAmount is null")
     void shouldFailValidation_whenTotalAmountIsMissing() {
         CustomerOrder entity = new CustomerOrder(
-            100,
-            100,
-            "valid",
-            null,
-            "valid",
-            java.time.LocalDateTime.now()
+                100, 
+                100, 
+                "valid", 
+                null, 
+                "valid", 
+                java.time.LocalDateTime.now()
         );
 
         Set<ConstraintViolation<CustomerOrder>> violations = validator.validate(entity);
 
         assertThat(violations).isNotEmpty();
         assertThat(violations)
-            .anyMatch(v -> v.getPropertyPath().toString().equals("totalAmount"));
+                .anyMatch(v -> v.getPropertyPath().toString().equals("totalAmount"));
     }
 
 
@@ -126,58 +127,59 @@ class CustomerOrderValidationTest {
     @DisplayName("should fail validation when status is blank")
     void shouldFailValidation_whenStatusIsMissing() {
         CustomerOrder entity = new CustomerOrder(
-            100,
-            100,
-            "valid",
-            java.math.BigDecimal.TEN,
-            "",
-            java.time.LocalDateTime.now()
+                100, 
+                100, 
+                "valid", 
+                java.math.BigDecimal.TEN, 
+                "", 
+                java.time.LocalDateTime.now()
         );
 
         Set<ConstraintViolation<CustomerOrder>> violations = validator.validate(entity);
 
         assertThat(violations).isNotEmpty();
         assertThat(violations)
-            .anyMatch(v -> v.getPropertyPath().toString().equals("status"));
+                .anyMatch(v -> v.getPropertyPath().toString().equals("status"));
     }
 
     @Test
     @DisplayName("should fail validation when status exceeds 30 characters")
     void shouldFailValidation_whenStatusExceedsMaxLength() {
         CustomerOrder entity = new CustomerOrder(
-            100,
-            100,
-            "valid",
-            java.math.BigDecimal.TEN,
-            "X".repeat(30 + 1),
-            java.time.LocalDateTime.now()
+                100, 
+                100, 
+                "valid", 
+                java.math.BigDecimal.TEN, 
+                "X".repeat(30 + 1), 
+                java.time.LocalDateTime.now()
         );
 
         Set<ConstraintViolation<CustomerOrder>> violations = validator.validate(entity);
 
         assertThat(violations).isNotEmpty();
         assertThat(violations)
-            .anyMatch(v -> v.getPropertyPath().toString().equals("status"));
+                .anyMatch(v -> v.getPropertyPath().toString().equals("status"));
     }
 
     @Test
     @DisplayName("should fail validation when orderedAt is null")
     void shouldFailValidation_whenOrderedAtIsMissing() {
         CustomerOrder entity = new CustomerOrder(
-            100,
-            100,
-            "valid",
-            java.math.BigDecimal.TEN,
-            "valid",
-            null
+                100, 
+                100, 
+                "valid", 
+                java.math.BigDecimal.TEN, 
+                "valid", 
+                null
         );
 
         Set<ConstraintViolation<CustomerOrder>> violations = validator.validate(entity);
 
         assertThat(violations).isNotEmpty();
         assertThat(violations)
-            .anyMatch(v -> v.getPropertyPath().toString().equals("orderedAt"));
+                .anyMatch(v -> v.getPropertyPath().toString().equals("orderedAt"));
     }
+
 
 
     /**
@@ -185,11 +187,11 @@ class CustomerOrderValidationTest {
      */
     private CustomerOrder createValidEntity() {
         return new CustomerOrder(
-            100,
-            100,
-            "valid",
-            java.math.BigDecimal.TEN,
-            "valid",
+            100, 
+            100, 
+            "valid", 
+            java.math.BigDecimal.TEN, 
+            "valid", 
             java.time.LocalDateTime.now()
         );
     }

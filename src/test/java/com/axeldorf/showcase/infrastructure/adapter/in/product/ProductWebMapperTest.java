@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 
+
 import java.math.BigDecimal;
 
 
@@ -89,22 +90,22 @@ class ProductWebMapperTest {
 
     private ProductRequestDto createValidRequest() {
         return new ProductRequestDto(
-            "test",
-            "test",
-            "test",
-            BigDecimal.ONE,
-            1
+                "test", 
+                "test", 
+                "test", 
+                BigDecimal.ONE, 
+                1
         );
     }
 
     private Product createValidDomain() {
         return new Product(
-            1,
-            "test",
-            "test",
-            "test",
-            BigDecimal.ONE,
-            1
+                1, 
+                "test", 
+                "test", 
+                "test", 
+                BigDecimal.ONE, 
+                1
         );
     }
 }

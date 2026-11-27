@@ -1,7 +1,6 @@
-package com.axeldorf.showcase.infrastructure.adapter.in.product.apidoc;
+package com.axeldorf.showcase.infrastructure.adapter.in.customer.apidoc;
 
-import com.axeldorf.showcase.infrastructure.adapter.in.product.ProductResponseDto;
-import com.axeldorf.showcase.domain.common.PageResult;
+import com.axeldorf.showcase.infrastructure.adapter.in.customer.CustomerResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -17,8 +16,8 @@ import java.lang.annotation.Target;
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
 @Operation(
-    summary = "Get multiple Product entities",
-    description = "Retrieves a list of Product entities (paginated)"
+    summary = "Get multiple Customer entities",
+    description = "Retrieves a list of Customer entities"
 )
 @ApiResponses({
     @ApiResponse(
@@ -26,9 +25,9 @@ import java.lang.annotation.Target;
         description = "Data retrieved successfully",
         content = @Content(
             mediaType = "application/json",
-            schema = @Schema(implementation = PageResult.class)
+            array = @ArraySchema(schema = @Schema(implementation = CustomerResponseDto.class))
         )
     )
 })
-public @interface GetPaginatedProductDocumentation {
+public @interface GetAllCustomerDocumentation {
 }

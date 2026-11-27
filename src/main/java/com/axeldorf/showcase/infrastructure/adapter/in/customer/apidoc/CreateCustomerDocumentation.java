@@ -17,31 +17,31 @@ import java.lang.annotation.Target;
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
 @Operation(
-    summary = "Create a new Customer",
-    description = "Validates constraints and creates an entity in the domain"
+summary = "Create a new Customer",
+description = "Validates constraints and creates an entity in the domain"
 )
 @RequestBody(
-    description = "Payload to create a Customer",
-    required = true,
-    content = @Content(
-        mediaType = "application/json",
-        schema = @Schema(implementation = CustomerRequestDto.class)
-    )
+description = "Payload to create a Customer",
+required = true,
+content = @Content(
+mediaType = "application/json",
+schema = @Schema(implementation = CustomerRequestDto.class)
+)
 )
 @ApiResponses({
-    @ApiResponse(
-        responseCode = "201",
-        description = "Customer created successfully",
-        content = @Content(
-            mediaType = "application/json",
-            schema = @Schema(implementation = CustomerResponseDto.class)
-        )
-    ),
-    @ApiResponse(
-        responseCode = "400",
-        description = "Validation error (JSR-380)",
-        content = @Content
-    )
+@ApiResponse(
+responseCode = "201",
+description = "Customer created successfully",
+content = @Content(
+mediaType = "application/json",
+schema = @Schema(implementation = CustomerResponseDto.class)
+)
+),
+@ApiResponse(
+responseCode = "400",
+description = "Validation error (JSR-380)",
+content = @Content
+)
 })
 public @interface CreateCustomerDocumentation {
 }

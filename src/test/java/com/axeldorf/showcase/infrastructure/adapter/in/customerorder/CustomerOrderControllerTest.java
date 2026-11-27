@@ -71,7 +71,7 @@ class CustomerOrderControllerTest {
             mockMvc.perform(post("/api/v1/customerOrders")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(objectMapper.writeValueAsString(request)))
-                .andExpect(status().isCreated());
+                    .andExpect(status().isCreated());
         }
     }
 
@@ -91,7 +91,7 @@ class CustomerOrderControllerTest {
 
             // When & Then
             mockMvc.perform(get("/api/v1/customerOrders/{id}", id))
-                .andExpect(status().isOk());
+                    .andExpect(status().isOk());
         }
     }
 
@@ -110,7 +110,7 @@ class CustomerOrderControllerTest {
 
             // When & Then
             mockMvc.perform(get("/api/v1/customerOrders"))
-                .andExpect(status().isOk());
+                    .andExpect(status().isOk());
         }
     }
 
@@ -134,7 +134,7 @@ class CustomerOrderControllerTest {
             mockMvc.perform(put("/api/v1/customerOrders/{id}", id)
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(objectMapper.writeValueAsString(request)))
-                .andExpect(status().isOk());
+                    .andExpect(status().isOk());
         }
     }
 
@@ -149,7 +149,7 @@ class CustomerOrderControllerTest {
 
             // When & Then
             mockMvc.perform(delete("/api/v1/customerOrders/{id}", id))
-                .andExpect(status().isNoContent());
+                    .andExpect(status().isNoContent());
 
             verify(deleteUseCase).execute(id);
         }

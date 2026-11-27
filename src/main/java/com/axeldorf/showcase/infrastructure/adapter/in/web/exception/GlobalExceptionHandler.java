@@ -63,8 +63,8 @@ public class GlobalExceptionHandler {
         Map<String, String> fieldErrors = new LinkedHashMap<>();
         for (FieldError fieldError : ex.getBindingResult().getFieldErrors()) {
             String message = fieldError.getDefaultMessage() != null
-                ? fieldError.getDefaultMessage()
-                : "Invalid value";
+                    ? fieldError.getDefaultMessage()
+                    : "Invalid value";
             fieldErrors.putIfAbsent(fieldError.getField(), message);
         }
 
@@ -87,10 +87,10 @@ public class GlobalExceptionHandler {
     private String resolveMessage(String errorCode, String defaultMessage) {
         if (errorCode != null && !errorCode.isBlank()) {
             return messageSource.getMessage(
-                errorCode,
-                null,
-                defaultMessage,
-                LocaleContextHolder.getLocale()
+                    errorCode,
+                    null,
+                    defaultMessage,
+                    LocaleContextHolder.getLocale()
             );
         }
         return defaultMessage;

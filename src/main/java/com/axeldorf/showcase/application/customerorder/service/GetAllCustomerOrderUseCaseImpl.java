@@ -5,7 +5,6 @@ import com.axeldorf.showcase.domain.model.CustomerOrder;
 import com.axeldorf.showcase.domain.port.CustomerOrderPort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 
 /**

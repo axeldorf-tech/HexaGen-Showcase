@@ -13,24 +13,24 @@ import java.lang.annotation.Target;
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
 @Operation(
-    summary = "Delete CustomerOrder",
-    description = "Deletes a CustomerOrder by its ID"
+summary = "Delete CustomerOrder",
+description = "Deletes a CustomerOrder by its ID"
 )
 @Parameter(
-    name = "id",
-    description = "The ID of the CustomerOrder to delete",
-    required = true,
-    example = "1"
+name = "id",
+description = "The ID of the CustomerOrder to delete",
+required = true,
+example = "1"
 )
 @ApiResponses({
-    @ApiResponse(
-        responseCode = "204",
-        description = "Entity deleted successfully"
-    ),
-    @ApiResponse(
-        responseCode = "404",
-        description = "Entity not found"
-    )
+@ApiResponse(
+responseCode = "204",
+description = "Entity deleted successfully"
+),
+@ApiResponse(
+responseCode = "404",
+description = "Entity not found"
+)
 })
 public @interface DeleteCustomerOrderDocumentation {
 }

@@ -66,7 +66,7 @@ class UpdateCustomerOrderUseCaseImplTest {
 
                 // When & Then
                 assertThatThrownBy(() -> updateUseCase.execute(null, entity))
-                    .isInstanceOf(UndefinedIdException.class);
+                        .isInstanceOf(UndefinedIdException.class);
 
                 verify(port, never()).findById(any());
                 verify(port, never()).save(any());
@@ -84,7 +84,7 @@ class UpdateCustomerOrderUseCaseImplTest {
 
                 // When & Then
                 assertThatThrownBy(() -> updateUseCase.execute(id, null))
-                    .isInstanceOf(UndefinedEntityException.class);
+                        .isInstanceOf(UndefinedEntityException.class);
 
                 verify(port, never()).findById(any());
                 verify(port, never()).save(any());
@@ -104,7 +104,7 @@ class UpdateCustomerOrderUseCaseImplTest {
 
                 // When & Then
                 assertThatThrownBy(() -> updateUseCase.execute(id, entity))
-                    .isInstanceOf(ResourceNotFoundException.class);
+                        .isInstanceOf(ResourceNotFoundException.class);
 
                 verify(port, never()).save(any());
             }

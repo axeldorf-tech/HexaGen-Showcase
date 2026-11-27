@@ -27,7 +27,7 @@ public class UpdateCustomerOrderUseCaseImpl implements UpdateCustomerOrderUseCas
     /**
      * Executes the update process.
      *
-     * @param id            the unique identifier of the entity to update
+     * @param id the unique identifier of the entity to update
      * @param customerOrder the entity containing the updated data
      * @return the updated entity
      */

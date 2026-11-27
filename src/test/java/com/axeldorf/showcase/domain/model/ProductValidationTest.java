@@ -16,7 +16,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 /**
  * Unit tests for domain entity validation rules: Product
  * Layer: Domain (Core)
- * <p>
+ *
  * ARCHITECTURAL NOTE:
  * Uses pure Jakarta Validation (JSR-380) without Spring context loading
  * to ensure ultra-fast domain testing (< 20ms).
@@ -44,80 +44,81 @@ class ProductValidationTest {
     }
 
 
+
     @Test
     @DisplayName("should fail validation when sku is blank")
     void shouldFailValidation_whenSkuIsMissing() {
         Product entity = new Product(
-            100,
-            "",
-            "valid",
-            "valid",
-            java.math.BigDecimal.TEN,
-            100
+                100, 
+                "", 
+                "valid", 
+                "valid", 
+                java.math.BigDecimal.TEN, 
+                100
         );
 
         Set<ConstraintViolation<Product>> violations = validator.validate(entity);
 
         assertThat(violations).isNotEmpty();
         assertThat(violations)
-            .anyMatch(v -> v.getPropertyPath().toString().equals("sku"));
+                .anyMatch(v -> v.getPropertyPath().toString().equals("sku"));
     }
 
     @Test
     @DisplayName("should fail validation when sku exceeds 50 characters")
     void shouldFailValidation_whenSkuExceedsMaxLength() {
         Product entity = new Product(
-            100,
-            "X".repeat(50 + 1),
-            "valid",
-            "valid",
-            java.math.BigDecimal.TEN,
-            100
+                100, 
+                "X".repeat(50 + 1), 
+                "valid", 
+                "valid", 
+                java.math.BigDecimal.TEN, 
+                100
         );
 
         Set<ConstraintViolation<Product>> violations = validator.validate(entity);
 
         assertThat(violations).isNotEmpty();
         assertThat(violations)
-            .anyMatch(v -> v.getPropertyPath().toString().equals("sku"));
+                .anyMatch(v -> v.getPropertyPath().toString().equals("sku"));
     }
 
     @Test
     @DisplayName("should fail validation when name is blank")
     void shouldFailValidation_whenNameIsMissing() {
         Product entity = new Product(
-            100,
-            "valid",
-            "",
-            "valid",
-            java.math.BigDecimal.TEN,
-            100
+                100, 
+                "valid", 
+                "", 
+                "valid", 
+                java.math.BigDecimal.TEN, 
+                100
         );
 
         Set<ConstraintViolation<Product>> violations = validator.validate(entity);
 
         assertThat(violations).isNotEmpty();
         assertThat(violations)
-            .anyMatch(v -> v.getPropertyPath().toString().equals("name"));
+                .anyMatch(v -> v.getPropertyPath().toString().equals("name"));
     }
 
     @Test
     @DisplayName("should fail validation when name exceeds 150 characters")
     void shouldFailValidation_whenNameExceedsMaxLength() {
         Product entity = new Product(
-            100,
-            "valid",
-            "X".repeat(150 + 1),
-            "valid",
-            java.math.BigDecimal.TEN,
-            100
+                100, 
+                "valid", 
+                "X".repeat(150 + 1), 
+                "valid", 
+                java.math.BigDecimal.TEN, 
+                100
         );
 
         Set<ConstraintViolation<Product>> violations = validator.validate(entity);
 
         assertThat(violations).isNotEmpty();
         assertThat(violations)
-            .anyMatch(v -> v.getPropertyPath().toString().equals("name"));
+                .anyMatch(v -> v.getPropertyPath().toString().equals("name"));
     }
 
 
@@ -125,38 +126,38 @@ class ProductValidationTest {
     @DisplayName("should fail validation when description exceeds 500 characters")
     void shouldFailValidation_whenDescriptionExceedsMaxLength() {
         Product entity = new Product(
-            100,
-            "valid",
-            "valid",
-            "X".repeat(500 + 1),
-            java.math.BigDecimal.TEN,
-            100
+                100, 
+                "valid", 
+                "valid", 
+                "X".repeat(500 + 1), 
+                java.math.BigDecimal.TEN, 
+                100
         );
 
         Set<ConstraintViolation<Product>> violations = validator.validate(entity);
 
         assertThat(violations).isNotEmpty();
         assertThat(violations)
-            .anyMatch(v -> v.getPropertyPath().toString().equals("description"));
+                .anyMatch(v -> v.getPropertyPath().toString().equals("description"));
     }
 
     @Test
     @DisplayName("should fail validation when unitPrice is null")
     void shouldFailValidation_whenUnitPriceIsMissing() {
         Product entity = new Product(
-            100,
-            "valid",
-            "valid",
-            "valid",
-            null,
-            100
+                100, 
+                "valid", 
+                "valid", 
+                "valid", 
+                null, 
+                100
         );
 
         Set<ConstraintViolation<Product>> violations = validator.validate(entity);
 
         assertThat(violations).isNotEmpty();
         assertThat(violations)
-            .anyMatch(v -> v.getPropertyPath().toString().equals("unitPrice"));
+                .anyMatch(v -> v.getPropertyPath().toString().equals("unitPrice"));
     }
 
 
@@ -164,20 +165,21 @@ class ProductValidationTest {
     @DisplayName("should fail validation when stock is null")
     void shouldFailValidation_whenStockIsMissing() {
         Product entity = new Product(
-            100,
-            "valid",
-            "valid",
-            "valid",
-            java.math.BigDecimal.TEN,
-            null
+                100, 
+                "valid", 
+                "valid", 
+                "valid", 
+                java.math.BigDecimal.TEN, 
+                null
         );
 
         Set<ConstraintViolation<Product>> violations = validator.validate(entity);
 
         assertThat(violations).isNotEmpty();
         assertThat(violations)
-            .anyMatch(v -> v.getPropertyPath().toString().equals("stock"));
+                .anyMatch(v -> v.getPropertyPath().toString().equals("stock"));
     }
+
 
 
     /**
@@ -185,11 +187,11 @@ class ProductValidationTest {
      */
     private Product createValidEntity() {
         return new Product(
-            100,
-            "valid",
-            "valid",
-            "valid",
-            java.math.BigDecimal.TEN,
+            100, 
+            "valid", 
+            "valid", 
+            "valid", 
+            java.math.BigDecimal.TEN, 
             100
         );
     }

@@ -27,7 +27,7 @@ public class UpdateProductUseCaseImpl implements UpdateProductUseCase {
     /**
      * Executes the update process.
      *
-     * @param id      the unique identifier of the entity to update
+     * @param id the unique identifier of the entity to update
      * @param product the entity containing the updated data
      * @return the updated entity
      */

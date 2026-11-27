@@ -12,5 +12,4 @@ public record PageResult<T>(
     long totalElements,
     int totalPages,
     boolean isLast
-) {
-}
+) {}

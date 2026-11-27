@@ -90,22 +90,22 @@ class CustomerOrderWebMapperTest {
 
     private CustomerOrderRequestDto createValidRequest() {
         return new CustomerOrderRequestDto(
-            1,
-            "test",
-            BigDecimal.ONE,
-            "test",
-            LocalDateTime.now()
+                1, 
+                "test", 
+                BigDecimal.ONE, 
+                "test", 
+                LocalDateTime.now()
         );
     }
 
     private CustomerOrder createValidDomain() {
         return new CustomerOrder(
-            1,
-            1,
-            "test",
-            BigDecimal.ONE,
-            "test",
-            LocalDateTime.now()
+                1, 
+                1, 
+                "test", 
+                BigDecimal.ONE, 
+                "test", 
+                LocalDateTime.now()
         );
     }
 }

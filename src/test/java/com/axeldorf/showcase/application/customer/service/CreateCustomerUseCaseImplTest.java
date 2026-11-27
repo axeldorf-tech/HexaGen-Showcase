@@ -57,7 +57,7 @@ class CreateCustomerUseCaseImplTest {
             void shouldThrowException() {
                 // When & Then
                 assertThatThrownBy(() -> createUseCase.execute(null))
-                    .isInstanceOf(UndefinedEntityException.class);
+                        .isInstanceOf(UndefinedEntityException.class);
 
                 verify(port, never()).save(any());
             }

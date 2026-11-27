@@ -2,8 +2,6 @@ package com.axeldorf.showcase.infrastructure.adapter.in.customer;
 
 import com.axeldorf.showcase.application.customer.port.*;
 import com.axeldorf.showcase.domain.model.Customer;
-import com.axeldorf.showcase.application.common.PaginationCommand;
-import com.axeldorf.showcase.domain.common.PageResult;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -43,7 +41,7 @@ class CustomerControllerTest {
     private GetCustomerByIdUseCase getByIdUseCase;
 
     @MockBean
-    private GetPaginatedCustomerUseCase getAllUseCase;
+    private GetAllCustomerUseCase getAllUseCase;
 
     @MockBean
     private UpdateCustomerUseCase updateUseCase;
@@ -73,7 +71,7 @@ class CustomerControllerTest {
             mockMvc.perform(post("/api/v1/customers")
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(objectMapper.writeValueAsString(request)))
-                .andExpect(status().isCreated());
+                    .andExpect(status().isCreated());
         }
     }
 
@@ -93,7 +91,7 @@ class CustomerControllerTest {
 
             // When & Then
             mockMvc.perform(get("/api/v1/customers/{id}", id))
-                .andExpect(status().isOk());
+                    .andExpect(status().isOk());
         }
     }
 
@@ -101,22 +99,18 @@ class CustomerControllerTest {
     @DisplayName("GET /api/v1/customers")
     class GetAll {
         @Test
-        @DisplayName("should return 200 OK and a paginated list of entities")
-        void shouldReturnPaginatedListOfEntities() throws Exception {
+        @DisplayName("should return 200 OK and a list of entities")
+        void shouldReturnListOfEntities() throws Exception {
             // Given
             Customer domain = new Customer();
             CustomerResponseDto response = new CustomerResponseDto();
 
-            PageResult<Customer> domainPage = new PageResult<>(List.of(domain), 0, 10, 1L, 1, true);
-
-            when(getAllUseCase.execute(any(PaginationCommand.class))).thenReturn(domainPage);
+            when(getAllUseCase.execute()).thenReturn(List.of(domain));
             when(mapper.toResponseDto(domain)).thenReturn(response);
 
             // When & Then
-            mockMvc.perform(get("/api/v1/customers")
-                    .param("page", "0")
-                    .param("size", "10"))
-                .andExpect(status().isOk());
+            mockMvc.perform(get("/api/v1/customers"))
+                    .andExpect(status().isOk());
         }
     }
 
@@ -140,7 +134,7 @@ class CustomerControllerTest {
             mockMvc.perform(put("/api/v1/customers/{id}", id)
                     .contentType(MediaType.APPLICATION_JSON)
                     .content(objectMapper.writeValueAsString(request)))
-                .andExpect(status().isOk());
+                    .andExpect(status().isOk());
         }
     }
 
@@ -155,7 +149,7 @@ class CustomerControllerTest {
 
             // When & Then
             mockMvc.perform(delete("/api/v1/customers/{id}", id))
-                .andExpect(status().isNoContent());
+                    .andExpect(status().isNoContent());
 
             verify(deleteUseCase).execute(id);
         }

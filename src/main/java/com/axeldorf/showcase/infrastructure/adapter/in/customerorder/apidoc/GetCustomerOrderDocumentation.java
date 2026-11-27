@@ -16,29 +16,29 @@ import java.lang.annotation.Target;
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
 @Operation(
-    summary = "Get CustomerOrder by ID",
-    description = "Retrieves a specific CustomerOrder by its primary key"
+summary = "Get CustomerOrder by ID",
+description = "Retrieves a specific CustomerOrder by its primary key"
 )
 @Parameter(
-    name = "id",
-    description = "The ID of the CustomerOrder",
-    required = true,
-    example = "1"
+name = "id",
+description = "The ID of the CustomerOrder",
+required = true,
+example = "1"
 )
 @ApiResponses({
-    @ApiResponse(
-        responseCode = "200",
-        description = "Entity found",
-        content = @Content(
-            mediaType = "application/json",
-            schema = @Schema(implementation = CustomerOrderResponseDto.class)
-        )
-    ),
-    @ApiResponse(
-        responseCode = "404",
-        description = "Entity not found",
-        content = @Content
-    )
+@ApiResponse(
+responseCode = "200",
+description = "Entity found",
+content = @Content(
+mediaType = "application/json",
+schema = @Schema(implementation = CustomerOrderResponseDto.class)
+)
+),
+@ApiResponse(
+responseCode = "404",
+description = "Entity not found",
+content = @Content
+)
 })
 public @interface GetCustomerOrderDocumentation {
 }

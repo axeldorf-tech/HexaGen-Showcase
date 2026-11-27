@@ -2,8 +2,6 @@ package com.axeldorf.showcase.infrastructure.adapter.in.product;
 
 import com.axeldorf.showcase.application.product.port.*;
 import com.axeldorf.showcase.domain.model.Product;
-import com.axeldorf.showcase.application.common.PaginationCommand;
-import com.axeldorf.showcase.domain.common.PageResult;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import com.axeldorf.showcase.infrastructure.adapter.in.product.apidoc.*;
 import org.springframework.http.HttpStatus;
@@ -30,19 +28,19 @@ public class ProductController {
 
     private final CreateProductUseCase createUseCase;
     private final GetProductByIdUseCase getByIdUseCase;
-    private final GetPaginatedProductUseCase getAllUseCase;
+    private final GetAllProductUseCase getAllUseCase;
     private final UpdateProductUseCase updateUseCase;
     private final DeleteProductUseCase deleteUseCase;
 
     private final ProductWebMapper mapper;
 
     public ProductController(
-        CreateProductUseCase createUseCase,
-        GetProductByIdUseCase getByIdUseCase,
-        GetPaginatedProductUseCase getAllUseCase,
-        UpdateProductUseCase updateUseCase,
-        DeleteProductUseCase deleteUseCase,
-        ProductWebMapper mapper) {
+            CreateProductUseCase createUseCase,
+            GetProductByIdUseCase getByIdUseCase,
+            GetAllProductUseCase getAllUseCase,
+            UpdateProductUseCase updateUseCase,
+            DeleteProductUseCase deleteUseCase,
+            ProductWebMapper mapper) {
         this.createUseCase = createUseCase;
         this.getByIdUseCase = getByIdUseCase;
         this.getAllUseCase = getAllUseCase;
@@ -67,31 +65,13 @@ public class ProductController {
         return ResponseEntity.ok(mapper.toResponseDto(entity));
     }
 
-    @GetPaginatedProductDocumentation
+    @GetAllProductDocumentation
     @GetMapping
-    public ResponseEntity<PageResult<ProductResponseDto>> getAll(
-        @RequestParam(defaultValue = "0") int page,
-        @RequestParam(defaultValue = "10") int size,
-        @RequestParam(defaultValue = "id") String sortBy,
-        @RequestParam(defaultValue = "asc") String sortDirection) {
-
-        PaginationCommand command = new PaginationCommand(page, size, sortBy, sortDirection);
-        PageResult<Product> domainPage = getAllUseCase.execute(command);
-
-        List<ProductResponseDto> dtoList = domainPage.content().stream()
-            .map(mapper::toResponseDto)
-            .collect(Collectors.toList());
-
-        PageResult<ProductResponseDto> responsePage = new PageResult<>(
-            dtoList,
-            domainPage.pageNumber(),
-            domainPage.pageSize(),
-            domainPage.totalElements(),
-            domainPage.totalPages(),
-            domainPage.isLast()
-        );
-
-        return ResponseEntity.ok(responsePage);
+    public ResponseEntity<List<ProductResponseDto>> getAll() {
+        List<ProductResponseDto> list = getAllUseCase.execute().stream()
+                .map(mapper::toResponseDto)
+                .collect(Collectors.toList());
+        return ResponseEntity.ok(list);
     }
 
     @UpdateProductDocumentation

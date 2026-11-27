@@ -16,7 +16,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 /**
  * Unit tests for domain entity validation rules: Customer
  * Layer: Domain (Core)
- * <p>
+ *
  * ARCHITECTURAL NOTE:
  * Uses pure Jakarta Validation (JSR-380) without Spring context loading
  * to ensure ultra-fast domain testing (< 20ms).
@@ -44,113 +44,116 @@ class CustomerValidationTest {
     }
 
 
+
     @Test
     @DisplayName("should fail validation when fullName is blank")
     void shouldFailValidation_whenFullNameIsMissing() {
         Customer entity = new Customer(
-            100,
-            "",
-            "a@a.es",
-            true,
-            java.time.LocalDateTime.now()
+                100, 
+                "", 
+                "a@a.es", 
+                true, 
+                java.time.LocalDateTime.now()
         );
 
         Set<ConstraintViolation<Customer>> violations = validator.validate(entity);
 
         assertThat(violations).isNotEmpty();
         assertThat(violations)
-            .anyMatch(v -> v.getPropertyPath().toString().equals("fullName"));
+                .anyMatch(v -> v.getPropertyPath().toString().equals("fullName"));
     }
 
     @Test
     @DisplayName("should fail validation when fullName exceeds 120 characters")
     void shouldFailValidation_whenFullNameExceedsMaxLength() {
         Customer entity = new Customer(
-            100,
-            "X".repeat(120 + 1),
-            "a@a.es",
-            true,
-            java.time.LocalDateTime.now()
+                100, 
+                "X".repeat(120 + 1), 
+                "a@a.es", 
+                true, 
+                java.time.LocalDateTime.now()
         );
 
         Set<ConstraintViolation<Customer>> violations = validator.validate(entity);
 
         assertThat(violations).isNotEmpty();
         assertThat(violations)
-            .anyMatch(v -> v.getPropertyPath().toString().equals("fullName"));
+                .anyMatch(v -> v.getPropertyPath().toString().equals("fullName"));
     }
 
     @Test
     @DisplayName("should fail validation when email is blank")
     void shouldFailValidation_whenEmailIsMissing() {
         Customer entity = new Customer(
-            100,
-            "valid",
-            "",
-            true,
-            java.time.LocalDateTime.now()
+                100, 
+                "valid", 
+                "", 
+                true, 
+                java.time.LocalDateTime.now()
         );
 
         Set<ConstraintViolation<Customer>> violations = validator.validate(entity);
 
         assertThat(violations).isNotEmpty();
         assertThat(violations)
-            .anyMatch(v -> v.getPropertyPath().toString().equals("email"));
+                .anyMatch(v -> v.getPropertyPath().toString().equals("email"));
     }
 
     @Test
     @DisplayName("should fail validation when email exceeds 180 characters")
     void shouldFailValidation_whenEmailExceedsMaxLength() {
         Customer entity = new Customer(
-            100,
-            "valid",
-            "X".repeat(180 + 1),
-            true,
-            java.time.LocalDateTime.now()
+                100, 
+                "valid", 
+                "X".repeat(180 + 1), 
+                true, 
+                java.time.LocalDateTime.now()
         );
 
         Set<ConstraintViolation<Customer>> violations = validator.validate(entity);
 
         assertThat(violations).isNotEmpty();
         assertThat(violations)
-            .anyMatch(v -> v.getPropertyPath().toString().equals("email"));
+                .anyMatch(v -> v.getPropertyPath().toString().equals("email"));
     }
 
     @Test
     @DisplayName("should fail validation when email has invalid email format")
     void shouldFailValidation_whenEmailIsInvalidEmail() {
         Customer entity = new Customer(
-            100,
-            "valid",
-            "invalid-email-string",
-            true,
-            java.time.LocalDateTime.now()
+                100, 
+                "valid", 
+                "invalid-email-string", 
+                true, 
+                java.time.LocalDateTime.now()
         );
 
         Set<ConstraintViolation<Customer>> violations = validator.validate(entity);
 
         assertThat(violations).isNotEmpty();
         assertThat(violations)
-            .anyMatch(v -> v.getPropertyPath().toString().equals("email"));
+                .anyMatch(v -> v.getPropertyPath().toString().equals("email"));
     }
-
     @Test
     @DisplayName("should fail validation when active is null")
     void shouldFailValidation_whenActiveIsMissing() {
         Customer entity = new Customer(
-            100,
-            "valid",
-            "a@a.es",
-            null,
-            java.time.LocalDateTime.now()
+                100, 
+                "valid", 
+                "a@a.es", 
+                null, 
+                java.time.LocalDateTime.now()
         );
 
         Set<ConstraintViolation<Customer>> violations = validator.validate(entity);
 
         assertThat(violations).isNotEmpty();
         assertThat(violations)
-            .anyMatch(v -> v.getPropertyPath().toString().equals("active"));
+                .anyMatch(v -> v.getPropertyPath().toString().equals("active"));
     }
+
+
+
 
 
     /**
@@ -158,10 +161,10 @@ class CustomerValidationTest {
      */
     private Customer createValidEntity() {
         return new Customer(
-            100,
-            "valid",
-            "a@a.es",
-            true,
+            100, 
+            "valid", 
+            "a@a.es", 
+            true, 
             java.time.LocalDateTime.now()
         );
     }

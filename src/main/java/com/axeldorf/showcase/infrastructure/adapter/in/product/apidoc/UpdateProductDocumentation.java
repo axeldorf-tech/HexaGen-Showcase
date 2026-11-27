@@ -18,42 +18,42 @@ import java.lang.annotation.Target;
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
 @Operation(
-    summary = "Update Product",
-    description = "Updates an existing Product by ID"
+summary = "Update Product",
+description = "Updates an existing Product by ID"
 )
 @Parameter(
-    name = "id",
-    description = "The ID of the Product to update",
-    required = true,
-    example = "1"
+name = "id",
+description = "The ID of the Product to update",
+required = true,
+example = "1"
 )
 @RequestBody(
-    description = "Updated payload for Product",
-    required = true,
-    content = @Content(
-        mediaType = "application/json",
-        schema = @Schema(implementation = ProductRequestDto.class)
-    )
+description = "Updated payload for Product",
+required = true,
+content = @Content(
+mediaType = "application/json",
+schema = @Schema(implementation = ProductRequestDto.class)
+)
 )
 @ApiResponses({
-    @ApiResponse(
-        responseCode = "200",
-        description = "Entity updated successfully",
-        content = @Content(
-            mediaType = "application/json",
-            schema = @Schema(implementation = ProductResponseDto.class)
-        )
-    ),
-    @ApiResponse(
-        responseCode = "400",
-        description = "Validation error",
-        content = @Content
-    ),
-    @ApiResponse(
-        responseCode = "404",
-        description = "Entity not found",
-        content = @Content
-    )
+@ApiResponse(
+responseCode = "200",
+description = "Entity updated successfully",
+content = @Content(
+mediaType = "application/json",
+schema = @Schema(implementation = ProductResponseDto.class)
+)
+),
+@ApiResponse(
+responseCode = "400",
+description = "Validation error",
+content = @Content
+),
+@ApiResponse(
+responseCode = "404",
+description = "Entity not found",
+content = @Content
+)
 })
 public @interface UpdateProductDocumentation {
 }

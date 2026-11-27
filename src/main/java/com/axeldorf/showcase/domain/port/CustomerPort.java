@@ -1,10 +1,9 @@
 package com.axeldorf.showcase.domain.port;
 
 import com.axeldorf.showcase.domain.model.Customer;
-import com.axeldorf.showcase.application.common.PaginationCommand;
-import com.axeldorf.showcase.domain.common.PageResult;
-
+import java.util.List;
 import java.util.Optional;
+
 
 
 /**
@@ -30,12 +29,11 @@ public interface CustomerPort {
     Optional<Customer> findById(Integer id);
 
     /**
-     * Retrieves a paginated list of Customer entities.
+     * Retrieves all Customer entities.
      *
-     * @param command the pagination and sorting parameters
-     * @return a page result containing domain entities and metadata
+     * @return a list of all domain entities
      */
-    PageResult<Customer> findAll(PaginationCommand command);
+    List<Customer> findAll();
 
     /**
      * Deletes a Customer by its unique identifier.

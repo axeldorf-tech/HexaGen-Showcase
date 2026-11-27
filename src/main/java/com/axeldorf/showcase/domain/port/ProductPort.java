@@ -1,10 +1,9 @@
 package com.axeldorf.showcase.domain.port;
 
 import com.axeldorf.showcase.domain.model.Product;
-import com.axeldorf.showcase.application.common.PaginationCommand;
-import com.axeldorf.showcase.domain.common.PageResult;
-
+import java.util.List;
 import java.util.Optional;
+
 
 
 /**
@@ -30,12 +29,11 @@ public interface ProductPort {
     Optional<Product> findById(Integer id);
 
     /**
-     * Retrieves a paginated list of Product entities.
+     * Retrieves all Product entities.
      *
-     * @param command the pagination and sorting parameters
-     * @return a page result containing domain entities and metadata
+     * @return a list of all domain entities
      */
-    PageResult<Product> findAll(PaginationCommand command);
+    List<Product> findAll();
 
     /**
      * Deletes a Product by its unique identifier.

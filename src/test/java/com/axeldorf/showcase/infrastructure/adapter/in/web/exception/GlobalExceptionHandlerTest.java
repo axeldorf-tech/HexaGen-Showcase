@@ -57,9 +57,9 @@ class GlobalExceptionHandlerTest {
             assertThat(problemDetail.getTitle()).isEqualTo("Domain Rule Violation");
             assertThat(problemDetail.getDetail()).isEqualTo(exception.getMessage());
             assertThat(problemDetail.getProperties())
-                .isNotNull()
-                .containsEntry("errorCode", "ERR_UNDEFINED_ENTITY")
-                .containsKey("timestamp");
+                    .isNotNull()
+                    .containsEntry("errorCode", "ERR_UNDEFINED_ENTITY")
+                    .containsKey("timestamp");
             assertThat(problemDetail.getProperties().get("timestamp")).isInstanceOf(Instant.class);
         }
 
@@ -79,9 +79,9 @@ class GlobalExceptionHandlerTest {
             assertThat(problemDetail.getTitle()).isEqualTo("Domain Rule Violation");
             assertThat(problemDetail.getDetail()).isEqualTo(localizedMessage);
             assertThat(problemDetail.getProperties())
-                .isNotNull()
-                .containsEntry("errorCode", "ERR_UNDEFINED_ID")
-                .containsKey("timestamp");
+                    .isNotNull()
+                    .containsEntry("errorCode", "ERR_UNDEFINED_ID")
+                    .containsKey("timestamp");
             assertThat(problemDetail.getProperties().get("timestamp")).isInstanceOf(Instant.class);
         }
     }
@@ -104,9 +104,9 @@ class GlobalExceptionHandlerTest {
             assertThat(problemDetail.getTitle()).isEqualTo("Resource Not Found");
             assertThat(problemDetail.getDetail()).isEqualTo(exception.getMessage());
             assertThat(problemDetail.getProperties())
-                .isNotNull()
-                .containsEntry("errorCode", exception.getErrorCode())
-                .containsKey("timestamp");
+                    .isNotNull()
+                    .containsEntry("errorCode", exception.getErrorCode())
+                    .containsKey("timestamp");
             assertThat(problemDetail.getProperties().get("timestamp")).isInstanceOf(Instant.class);
         }
     }
@@ -128,12 +128,12 @@ class GlobalExceptionHandlerTest {
             assertThat(problemDetail.getStatus()).isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR.value());
             assertThat(problemDetail.getTitle()).isEqualTo("Internal Server Error");
             assertThat(problemDetail.getDetail())
-                .isEqualTo("An unexpected internal error occurred")
-                .doesNotContain("Sensitive internal database failure");
+                    .isEqualTo("An unexpected internal error occurred")
+                    .doesNotContain("Sensitive internal database failure");
             assertThat(problemDetail.getProperties())
-                .isNotNull()
-                .containsEntry("errorCode", "ERR_INTERNAL_SERVER")
-                .containsKey("timestamp");
+                    .isNotNull()
+                    .containsEntry("errorCode", "ERR_INTERNAL_SERVER")
+                    .containsKey("timestamp");
             assertThat(problemDetail.getProperties().get("timestamp")).isInstanceOf(Instant.class);
         }
     }

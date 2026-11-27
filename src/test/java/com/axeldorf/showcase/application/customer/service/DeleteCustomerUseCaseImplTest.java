@@ -59,7 +59,7 @@ class DeleteCustomerUseCaseImplTest {
             void shouldThrowUndefinedIdException() {
                 // When & Then
                 assertThatThrownBy(() -> deleteUseCase.execute(null))
-                    .isInstanceOf(UndefinedIdException.class);
+                        .isInstanceOf(UndefinedIdException.class);
 
                 verify(port, never()).findById(any());
                 verify(port, never()).deleteById(any());
@@ -78,7 +78,7 @@ class DeleteCustomerUseCaseImplTest {
 
                 // When & Then
                 assertThatThrownBy(() -> deleteUseCase.execute(id))
-                    .isInstanceOf(ResourceNotFoundException.class);
+                        .isInstanceOf(ResourceNotFoundException.class);
 
                 verify(port, times(1)).findById(id);
                 verify(port, never()).deleteById(any());

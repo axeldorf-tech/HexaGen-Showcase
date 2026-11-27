@@ -2,8 +2,6 @@ package com.axeldorf.showcase.infrastructure.adapter.in.customer;
 
 import com.axeldorf.showcase.application.customer.port.*;
 import com.axeldorf.showcase.domain.model.Customer;
-import com.axeldorf.showcase.application.common.PaginationCommand;
-import com.axeldorf.showcase.domain.common.PageResult;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import com.axeldorf.showcase.infrastructure.adapter.in.customer.apidoc.*;
 import org.springframework.http.HttpStatus;
@@ -30,19 +28,19 @@ public class CustomerController {
 
     private final CreateCustomerUseCase createUseCase;
     private final GetCustomerByIdUseCase getByIdUseCase;
-    private final GetPaginatedCustomerUseCase getAllUseCase;
+    private final GetAllCustomerUseCase getAllUseCase;
     private final UpdateCustomerUseCase updateUseCase;
     private final DeleteCustomerUseCase deleteUseCase;
 
     private final CustomerWebMapper mapper;
 
     public CustomerController(
-        CreateCustomerUseCase createUseCase,
-        GetCustomerByIdUseCase getByIdUseCase,
-        GetPaginatedCustomerUseCase getAllUseCase,
-        UpdateCustomerUseCase updateUseCase,
-        DeleteCustomerUseCase deleteUseCase,
-        CustomerWebMapper mapper) {
+            CreateCustomerUseCase createUseCase,
+            GetCustomerByIdUseCase getByIdUseCase,
+            GetAllCustomerUseCase getAllUseCase,
+            UpdateCustomerUseCase updateUseCase,
+            DeleteCustomerUseCase deleteUseCase,
+            CustomerWebMapper mapper) {
         this.createUseCase = createUseCase;
         this.getByIdUseCase = getByIdUseCase;
         this.getAllUseCase = getAllUseCase;
@@ -67,31 +65,13 @@ public class CustomerController {
         return ResponseEntity.ok(mapper.toResponseDto(entity));
     }
 
-    @GetPaginatedCustomerDocumentation
+    @GetAllCustomerDocumentation
     @GetMapping
-    public ResponseEntity<PageResult<CustomerResponseDto>> getAll(
-        @RequestParam(defaultValue = "0") int page,
-        @RequestParam(defaultValue = "10") int size,
-        @RequestParam(defaultValue = "id") String sortBy,
-        @RequestParam(defaultValue = "asc") String sortDirection) {
-
-        PaginationCommand command = new PaginationCommand(page, size, sortBy, sortDirection);
-        PageResult<Customer> domainPage = getAllUseCase.execute(command);
-
-        List<CustomerResponseDto> dtoList = domainPage.content().stream()
-            .map(mapper::toResponseDto)
-            .collect(Collectors.toList());
-
-        PageResult<CustomerResponseDto> responsePage = new PageResult<>(
-            dtoList,
-            domainPage.pageNumber(),
-            domainPage.pageSize(),
-            domainPage.totalElements(),
-            domainPage.totalPages(),
-            domainPage.isLast()
-        );
-
-        return ResponseEntity.ok(responsePage);
+    public ResponseEntity<List<CustomerResponseDto>> getAll() {
+        List<CustomerResponseDto> list = getAllUseCase.execute().stream()
+                .map(mapper::toResponseDto)
+                .collect(Collectors.toList());
+        return ResponseEntity.ok(list);
     }
 
     @UpdateCustomerDocumentation

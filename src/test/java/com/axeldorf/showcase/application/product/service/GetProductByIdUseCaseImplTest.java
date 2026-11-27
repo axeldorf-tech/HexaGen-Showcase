@@ -60,7 +60,7 @@ class GetProductByIdUseCaseImplTest {
             void shouldThrowUndefinedIdException() {
                 // When & Then
                 assertThatThrownBy(() -> getByIdUseCase.execute(null))
-                    .isInstanceOf(UndefinedIdException.class);
+                        .isInstanceOf(UndefinedIdException.class);
 
                 verify(port, never()).findById(any());
             }
@@ -78,7 +78,7 @@ class GetProductByIdUseCaseImplTest {
 
                 // When & Then
                 assertThatThrownBy(() -> getByIdUseCase.execute(id))
-                    .isInstanceOf(ResourceNotFoundException.class);
+                        .isInstanceOf(ResourceNotFoundException.class);
 
                 verify(port, times(1)).findById(id);
             }

@@ -10,5 +10,4 @@ public record PaginationCommand(
     int size,
     String sortBy,
     String sortDirection
-) {
-}
+) {}

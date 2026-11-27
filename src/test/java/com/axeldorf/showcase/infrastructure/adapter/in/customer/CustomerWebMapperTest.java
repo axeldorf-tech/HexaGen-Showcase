@@ -14,6 +14,7 @@ import org.junit.jupiter.api.Test;
 import java.time.LocalDateTime;
 
 
+
 import static org.assertj.core.api.Assertions.assertThat;
 
 @ExtendWith(SpringExtension.class)
@@ -87,20 +88,20 @@ class CustomerWebMapperTest {
 
     private CustomerRequestDto createValidRequest() {
         return new CustomerRequestDto(
-            "test",
-            "test",
-            true,
-            LocalDateTime.now()
+                "test", 
+                "test", 
+                true, 
+                LocalDateTime.now()
         );
     }
 
     private Customer createValidDomain() {
         return new Customer(
-            1,
-            "test",
-            "test",
-            true,
-            LocalDateTime.now()
+                1, 
+                "test", 
+                "test", 
+                true, 
+                LocalDateTime.now()
         );
     }
 }

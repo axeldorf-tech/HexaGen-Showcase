@@ -35,12 +35,12 @@ public class CustomerOrderController {
     private final CustomerOrderWebMapper mapper;
 
     public CustomerOrderController(
-        CreateCustomerOrderUseCase createUseCase,
-        GetCustomerOrderByIdUseCase getByIdUseCase,
-        GetAllCustomerOrderUseCase getAllUseCase,
-        UpdateCustomerOrderUseCase updateUseCase,
-        DeleteCustomerOrderUseCase deleteUseCase,
-        CustomerOrderWebMapper mapper) {
+            CreateCustomerOrderUseCase createUseCase,
+            GetCustomerOrderByIdUseCase getByIdUseCase,
+            GetAllCustomerOrderUseCase getAllUseCase,
+            UpdateCustomerOrderUseCase updateUseCase,
+            DeleteCustomerOrderUseCase deleteUseCase,
+            CustomerOrderWebMapper mapper) {
         this.createUseCase = createUseCase;
         this.getByIdUseCase = getByIdUseCase;
         this.getAllUseCase = getAllUseCase;
@@ -69,8 +69,8 @@ public class CustomerOrderController {
     @GetMapping
     public ResponseEntity<List<CustomerOrderResponseDto>> getAll() {
         List<CustomerOrderResponseDto> list = getAllUseCase.execute().stream()
-            .map(mapper::toResponseDto)
-            .collect(Collectors.toList());
+                .map(mapper::toResponseDto)
+                .collect(Collectors.toList());
         return ResponseEntity.ok(list);
     }
 
